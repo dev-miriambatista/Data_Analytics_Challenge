@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel Acadêmico · Education Analytics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Inter:wght@400;500;600&display=swap">
+<style>
+
+:root{--bg:#f4f1ea;--card:#fff;--ink:#1b2a41;--mute:#5d6b82;--navy:#14284b;--gold:#c8a24a;--line:#e3ddd0;--good:#2f7d5b;--warn:#b5483a;--bar:#2c4a7c;--track:#ece7da;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1624;--card:#17213a;--ink:#e8ecf5;--mute:#9aa8c2;--navy:#0b1426;--gold:#d9b660;--line:#26324f;--good:#4fb88a;--warn:#e07c6d;--bar:#6f93d1;--track:#22304f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1624;--card:#17213a;--ink:#e8ecf5;--mute:#9aa8c2;--navy:#0b1426;--gold:#d9b660;--line:#26324f;--good:#4fb88a;--warn:#e07c6d;--bar:#6f93d1;--track:#22304f;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+header{background:var(--navy);color:#fff;padding:34px 20px 28px;border-bottom:4px solid var(--gold)}
+.wrap{max-width:1080px;margin:0 auto}
+header .tag{color:var(--gold);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+h1{font-family:Merriweather,Georgia,serif;font-weight:900;font-size:clamp(24px,4.5vw,38px);margin:6px 0 4px}
+header p{margin:0;color:#c9d3e6;font-size:14px}
+main{max-width:1080px;margin:0 auto;padding:22px 16px 40px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:-46px}
+.stat{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:10px;padding:14px 16px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.stat b{display:block;font-family:Merriweather,Georgia,serif;font-size:24px}
+.stat span{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h2{font-family:Merriweather,Georgia,serif;font-size:17px;margin:0 0 2px}
+.card .n{display:inline-block;background:var(--navy);color:var(--gold);border-radius:50%;width:24px;height:24px;text-align:center;line-height:24px;font-size:12px;font-family:Inter,sans-serif;margin-right:8px}
+.card .sub{color:var(--mute);font-size:13px;margin:0 0 14px}
+.row{display:grid;grid-template-columns:110px 1fr 84px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.track{background:var(--track);border-radius:6px;height:14px;overflow:hidden}
+.fill{height:100%;border-radius:6px;background:var(--bar)}
+.fill.good{background:var(--good)}.fill.warn{background:var(--warn)}.fill.gold{background:var(--gold)}
+.val{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.note{font-size:12px;color:var(--mute);margin:12px 0 0;border-top:1px dashed var(--line);padding-top:10px}
+.wide{grid-column:1/-1}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);padding:6px 8px;border-bottom:2px solid var(--gold)}
+td{padding:8px;border-bottom:1px solid var(--line)}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;background:var(--track)}
+.big{display:flex;align-items:baseline;gap:10px;margin:4px 0 10px}.big b{font-family:Merriweather,Georgia,serif;font-size:34px;color:var(--warn)}.big span{font-size:13px;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+h3{font-size:13px;margin:0 0 6px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.insights{background:var(--navy);color:#fff;border-radius:12px;padding:22px;margin-top:16px;border-left:5px solid var(--gold)}
+.insights h2{font-family:Merriweather,Georgia,serif;margin:0 0 8px;font-size:18px;color:var(--gold)}
+.insights li{margin:6px 0;color:#dbe3f2;font-size:14px}
+footer{text-align:center;color:var(--mute);font-size:12px;padding:0 16px 24px}
+@media(max-width:520px){.row{grid-template-columns:90px 1fr 70px}}
+
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:-30px;position:relative;box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.filters label{display:flex;flex-direction:column;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);gap:4px;flex:1 1 130px}
+select{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+button{font:inherit;font-weight:600;font-size:13px;padding:10px 16px;border:0;border-radius:8px;background:var(--navy);color:var(--gold);cursor:pointer}
+.click{cursor:pointer}.click:hover .fill{filter:brightness(1.2)}.dim{opacity:.35}
+.hint{font-size:12px;color:var(--mute);margin:10px 2px 0}
+.stats{margin-top:16px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="tag">🎓 Banco de Dados II · Data Analytics Challenge</div>
+<h1>Painel Acadêmico</h1>
+<p>Painel interativo · filtre pelos controles ou clicando nas barras dos gráficos</p></div></header>
+<main>
+<section class="card filters">
+<label>Semestre<select id="f-s"><option value="">Todos</option><option value="1">1º semestre</option><option value="2">2º semestre</option></select></label>
+<label>Área<select id="f-area"></select></label>
+<label>Curso<select id="f-c"></select></label>
+<label>Cidade<select id="f-city"></select></label>
+<label>Bolsa<select id="f-b"><option value="">Todas</option><option value="0">Sem bolsa</option><option value="10">10%</option><option value="25">25%</option><option value="50">50%</option></select></label>
+<button id="reset">Limpar filtros</button>
+</section>
+<p class="hint">Dica: clique em uma barra para filtrar e clique de novo para remover. Os demais gráficos se atualizam.</p>
+<section class="stats" id="stats"></section>
+
+<section class="grid">
+<article class="card"><h2><span class="n">1</span>Receita líquida por curso</h2>
+<p class="sub">Mensalidade menos bolsa, sem evadidos</p><div id="k1"></div></article>
+<article class="card"><h2><span class="n">2</span>Alunos por cidade</h2>
+<p class="sub">Origem da base de alunos</p><div id="k2"></div></article>
+<article class="card"><h2><span class="n">3</span>Matrículas por área</h2>
+<p class="sub">Cada curso tem o mesmo volume, então a área com mais cursos soma mais</p><div id="k3"></div></article>
+<article class="card"><h2><span class="n">5</span>Taxa de evasão por curso</h2>
+<p class="sub">% de matrículas com status Evadido</p><div id="k5"></div></article>
+<article class="card wide"><h2><span class="n">4</span>Desempenho de bolsistas</h2>
+<p class="sub">Matrículas com bolsa de 10% ou mais e nota lançada</p>
+<div class="two">
+<div><h3>Abaixo de 7, por faixa de bolsa</h3><div class="big" id="big"></div><div id="k4"></div></div>
+<div class="scroll"><h3>Maiores notas</h3>
+<table><thead><tr><th>Aluno</th><th>Sem.</th><th>Bolsa</th><th>Nota</th></tr></thead><tbody id="top"></tbody></table></div>
+</div></article>
+</section>
+<section class="insights"><h2>Leitura automática</h2><ul id="ins"></ul></section>
+</main>
+<footer>Dados fictícios · MySQL 8.0 · education_analytics</footer>
+
+<script>
+const D=[[1,1,"C",10,null],[2,1,"A",50,6.6],[3,1,"A",50,7.91],[4,1,"E",10,null],[5,1,"A",0,6.44],[6,1,"A",25,6.19],[7,1,"C",0,null],[8,1,"A",50,6.18],[9,1,"R",0,2.88],[10,1,"A",25,9.82],[11,1,"R",25,1.7],[12,1,"R",50,0.16],[13,1,"R",50,1.75],[14,1,"R",10,0.78],[15,1,"R",10,0.75],[16,1,"E",10,null],[17,1,"C",0,null],[18,1,"E",50,null],[19,1,"A",10,9.26],[20,1,"A",0,6.36],[21,1,"A",10,8.18],[22,1,"A",25,9.71],[23,1,"C",0,null],[24,1,"A",10,6.45],[25,1,"R",10,1.68],[26,1,"A",50,6.13],[27,1,"A",25,8.51],[28,1,"E",10,null],[29,1,"A",0,8.03],[30,1,"A",0,6.3],[31,1,"A",0,6.8],[32,1,"A",25,7.5],[33,1,"E",25,null],[34,1,"A",25,9.57],[35,1,"A",25,9.34],[36,1,"E",0,null],[37,1,"A",0,7.07],[38,1,"A",50,9.71],[39,1,"A",0,7.05],[40,1,"A",0,7.59],[41,1,"C",0,null],[42,1,"A",25,8.51],[43,1,"E",0,null],[44,1,"A",10,6.04],[45,1,"E",0,null],[46,1,"R",0,3.23],[47,1,"A",10,8.99],[48,1,"A",25,7.78],[49,1,"A",0,6.54],[50,1,"R",25,3.26],[51,1,"R",0,5.01],[52,1,"A",50,9.67],[53,1,"R",0,1.44],[54,1,"A",0,9.16],[55,1,"E",0,null],[56,1,"A",0,6.44],[57,1,"A",10,8.99],[58,1,"A",0,9.96],[59,1,"A",25,6.92],[60,1,"A",0,6.06],[61,1,"E",10,null],[62,1,"A",50,9.02],[63,1,"E",25,null],[64,1,"A",0,8.45],[65,1,"A",0,9.44],[66,1,"E",0,null],[67,1,"R",25,4.59],[68,1,"R",0,3.25],[69,1,"A",0,7.28],[70,1,"A",0,7.69],[71,1,"E",0,null],[72,1,"C",25,null],[73,1,"A",10,7.13],[74,1,"A",50,8.49],[75,1,"R",50,1.62],[76,1,"A",10,9.66],[77,1,"A",50,9.97],[78,1,"A",0,8.53],[79,1,"A",50,6.27],[80,1,"A",0,9.2],[81,1,"E",10,null],[82,1,"E",10,null],[83,1,"R",0,3.49],[84,1,"A",0,9.53],[85,1,"A",25,6.42],[86,1,"A",10,6.23],[87,1,"A",0,7.1],[88,1,"A",0,9.0],[89,1,"A",25,7.2],[90,1,"A",25,6.92],[91,1,"A",0,8.72],[92,1,"A",25,6.38],[93,1,"A",0,6.9],[94,1,"R",0,4.64],[95,1,"A",0,6.86],[96,1,"A",0,7.81],[97,1,"R",10,1.0],[98,1,"R",0,4.78],[99,1,"A",0,6.57],[100,1,"R",0,0.54],[101,1,"A",10,8.58],[102,1,"R",50,0.22],[103,1,"A",0,7.32],[104,1,"E",25,null],[105,1,"R",10,0.69],[106,1,"A",10,9.77],[107,1,"E",25,null],[108,1,"R",10,4.14],[109,1,"A",10,7.84],[110,1,"A",25,6.51],[111,1,"R",10,5.71],[112,1,"R",0,1.91],[113,1,"A",0,6.13],[114,1,"A",50,6.86],[115,1,"A",25,6.6],[116,1,"C",25,null],[117,1,"A",0,9.79],[118,1,"A",0,7.19],[119,1,"A",0,7.62],[120,1,"A",0,8.92],[121,1,"A",50,6.4],[122,1,"A",25,8.11],[123,1,"A",25,8.49],[124,1,"E",10,null],[125,1,"E",10,null],[126,1,"A",10,6.6],[127,1,"R",0,3.88],[128,1,"A",0,7.49],[129,1,"A",10,7.51],[130,1,"R",25,2.41],[131,1,"A",50,6.96],[132,1,"R",50,3.86],[133,1,"A",25,8.21],[134,1,"A",0,9.27],[135,1,"A",10,6.53],[136,1,"A",10,9.08],[137,1,"A",0,9.47],[138,1,"A",50,9.52],[139,1,"A",25,8.72],[140,1,"A",0,8.53],[141,1,"E",0,null],[142,1,"A",25,6.47],[143,1,"A",0,7.35],[144,1,"R",10,1.96],[145,1,"A",0,8.05],[146,1,"A",0,7.51],[147,1,"A",25,7.36],[148,1,"A",25,9.97],[149,1,"A",0,7.4],[150,1,"E",0,null],[151,1,"A",0,9.54],[152,1,"A",50,9.32],[153,1,"R",10,3.39],[154,1,"R",25,2.25],[155,1,"A",10,9.87],[156,1,"A",25,7.29],[157,1,"A",50,6.58],[158,1,"A",10,7.65],[159,1,"A",10,7.52],[160,1,"R",25,4.23],[161,1,"E",0,null],[162,1,"A",50,6.96],[163,1,"R",0,2.29],[164,1,"A",50,8.96],[165,1,"E",0,null],[166,1,"A",10,6.47],[167,1,"A",25,7.24],[168,1,"E",50,null],[169,1,"A",0,8.03],[170,1,"A",50,7.71],[171,1,"A",0,9.1],[172,1,"A",50,6.59],[173,1,"A",10,7.87],[174,1,"R",50,0.92],[175,1,"A",0,7.14],[176,1,"A",10,7.3],[177,1,"A",0,8.67],[178,1,"A",25,9.59],[179,1,"A",0,7.81],[180,1,"A",0,9.52],[1,2,"A",10,6.91],[2,2,"A",0,6.32],[3,2,"A",10,9.02],[4,2,"A",0,8.13],[5,2,"A",50,8.73],[6,2,"A",0,8.38],[7,2,"A",25,6.43],[8,2,"C",25,null],[9,2,"E",50,null],[10,2,"E",50,null],[11,2,"A",25,7.04],[12,2,"A",25,8.23],[13,2,"C",0,null],[14,2,"E",50,null],[15,2,"C",25,null],[16,2,"R",25,4.19],[17,2,"A",25,8.5],[18,2,"R",10,0.54],[19,2,"A",25,7.3],[20,2,"C",10,null],[21,2,"C",0,null],[22,2,"R",50,2.95],[23,2,"A",10,6.57],[24,2,"A",25,6.46],[25,2,"C",25,null],[26,2,"E",50,null],[27,2,"A",0,7.09],[28,2,"C",50,null],[29,2,"A",10,6.34],[30,2,"C",10,null],[31,2,"C",0,null],[32,2,"C",50,null],[33,2,"A",0,6.72],[34,2,"A",0,8.0],[35,2,"R",0,1.39],[36,2,"A",0,6.33],[37,2,"C",0,null],[38,2,"C",50,null],[39,2,"C",25,null],[40,2,"C",50,null],[41,2,"A",25,6.14],[42,2,"A",25,8.9],[43,2,"C",0,null],[44,2,"R",10,5.76],[45,2,"C",50,null],[46,2,"C",0,null],[47,2,"A",0,6.49],[48,2,"A",0,6.16],[49,2,"C",10,null],[50,2,"C",0,null],[51,2,"R",0,3.91],[52,2,"A",0,8.54],[53,2,"R",0,4.97],[54,2,"C",0,null],[55,2,"C",50,null],[56,2,"A",0,8.82],[57,2,"R",0,4.24],[58,2,"A",25,9.17],[59,2,"R",0,2.51],[60,2,"A",10,7.9],[61,2,"A",0,9.1],[62,2,"R",0,2.21],[63,2,"R",0,2.73],[64,2,"A",10,7.03],[65,2,"C",50,null],[66,2,"E",25,null],[67,2,"A",0,8.14],[68,2,"C",0,null],[69,2,"A",25,9.7],[70,2,"A",10,6.01],[71,2,"A",0,7.3],[72,2,"A",0,9.89],[73,2,"A",0,7.09],[74,2,"C",25,null],[75,2,"A",50,9.32],[76,2,"C",0,null],[77,2,"R",25,5.32],[78,2,"A",0,9.86],[79,2,"A",50,8.01],[80,2,"A",0,8.21],[81,2,"A",10,9.51],[82,2,"A",10,8.32],[83,2,"R",10,4.51],[84,2,"A",10,6.18],[85,2,"A",50,6.85],[86,2,"R",0,0.16],[87,2,"C",10,null],[88,2,"A",25,6.85],[89,2,"A",25,8.56],[90,2,"A",25,8.11],[91,2,"C",50,null],[92,2,"A",0,9.17],[93,2,"R",25,1.67],[94,2,"A",25,6.56],[95,2,"A",0,6.96],[96,2,"C",50,null],[97,2,"A",0,9.74],[98,2,"E",25,null],[99,2,"A",0,6.34],[100,2,"A",50,9.85],[101,2,"C",50,null],[102,2,"C",0,null],[103,2,"R",0,2.57],[104,2,"A",10,9.21],[105,2,"A",10,8.37],[106,2,"A",25,7.34],[107,2,"A",25,6.04],[108,2,"A",0,9.76],[109,2,"R",0,4.92],[110,2,"C",10,null],[111,2,"C",25,null],[112,2,"C",0,null],[113,2,"C",0,null],[114,2,"C",25,null],[115,2,"R",10,2.67],[116,2,"C",0,null],[117,2,"A",0,7.6],[118,2,"A",25,7.23],[119,2,"C",50,null],[120,2,"A",25,8.66],[121,2,"A",25,7.39],[122,2,"C",25,null],[123,2,"A",10,9.07],[124,2,"R",0,0.72],[125,2,"R",0,1.3],[126,2,"E",25,null],[127,2,"A",25,7.5],[128,2,"A",0,9.41],[129,2,"R",0,4.25],[130,2,"A",0,8.35],[131,2,"C",10,null],[132,2,"C",0,null],[133,2,"A",0,7.89],[134,2,"A",0,9.65],[135,2,"C",10,null],[136,2,"A",50,9.94],[137,2,"A",10,8.41],[138,2,"C",0,null],[139,2,"C",0,null],[140,2,"A",0,8.36],[141,2,"R",0,5.44],[142,2,"E",10,null],[143,2,"C",25,null],[144,2,"C",0,null],[145,2,"E",10,null],[146,2,"A",0,9.16],[147,2,"A",50,9.57],[148,2,"C",50,null],[149,2,"C",10,null],[150,2,"A",0,8.07],[151,2,"A",10,7.28],[152,2,"C",50,null],[153,2,"A",10,9.74],[154,2,"A",10,6.46],[155,2,"A",10,9.84],[156,2,"C",0,null],[157,2,"A",25,8.78],[158,2,"C",50,null],[159,2,"A",50,7.12],[160,2,"C",0,null],[161,2,"C",50,null],[162,2,"C",25,null],[163,2,"A",0,7.96],[164,2,"A",10,6.54],[165,2,"A",50,7.55],[166,2,"A",10,7.47],[167,2,"E",25,null],[168,2,"A",0,9.05],[169,2,"C",25,null],[170,2,"A",25,9.26],[171,2,"A",0,8.45],[172,2,"C",50,null],[173,2,"C",10,null],[174,2,"A",50,9.55],[175,2,"A",0,8.74],[176,2,"C",10,null],[177,2,"A",25,9.61],[178,2,"A",25,6.99],[179,2,"A",0,8.61],[180,2,"A",0,6.67]];
+const CITY="CACPLPAALAPAAAALLCCLPLPCLAPCPPACLPCALAALCPCCCPLPLAALAPCLCCLCLACACAPALPACALLLCPCCCACPCPPAAPPLPCPPCALPPPLLPAPCAPLLALPLAPCLCLCAACLCPPALCLPCLPLAAPCAPPCCCLPLPPPPPPPLPCACLPPPLACACACLAAAP";
+const CN={C:'Curitiba',A:'Araucária',P:'Pinhais',L:'Colombo'};
+const ST={A:'Aprovado',R:'Reprovado',E:'Evadido',C:'Cursando'};
+const CURSOS=[['ADS','Tecnologia',850],['Redes','Tecnologia',780],['Administração','Gestão',690],['Marketing','Gestão',650],['Design','Criatividade',720],['Logística','Gestão',610]];
+const R=D.map(r=>({a:r[0],s:r[1],st:r[2],b:r[3],n:r[4],c:(r[0]-1)%6,city:CN[CITY[r[0]-1]]}));
+const AREAS=[...new Set(CURSOS.map(c=>c[1]))],CITIES=Object.values(CN).sort();
+const $=id=>document.getElementById(id);
+const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pc=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
+const F={s:'',area:'',c:'',city:'',b:''};
+const rec=r=>r.st=='E'?0:CURSOS[r.c][2]*(1-r.b/100);
+const by=(arr,f)=>{const m=new Map();arr.forEach(r=>{const k=f(r);if(!m.has(k))m.set(k,[]);m.get(k).push(r)});return m};
+function rows(skip){return R.filter(r=>(skip=='s'||F.s===''||r.s==F.s)&&(skip=='area'||F.area===''||CURSOS[r.c][1]==F.area)&&(skip=='c'||F.c===''||r.c==F.c)&&(skip=='city'||F.city===''||r.city==F.city)&&(skip=='b'||F.b===''||r.b==F.b))}
+function bars(id,items,fmt,key,cls){const el=$(id);
+if(!items.length){el.innerHTML='<p class="sub">Sem dados para os filtros escolhidos.</p>';return}
+const max=Math.max(...items.map(i=>i.v))||1,any=F[key]!=='';
+el.innerHTML=items.map((it,i)=>`<div class="row click ${any&&F[key]!==String(it.k)?'dim':''}" data-k="${key}" data-v="${it.k}" title="Clique para filtrar"><span>${it.l}</span><div class="track"><div class="fill ${cls(i,items.length)}" style="width:${it.v/max*100}%"></div></div><span class="val">${fmt(it.v)}</span></div>`).join('')}
+const half=(i,n,a,b)=>n>1&&i>=Math.ceil(n/2)?b:a;
+function render(){
+const B=rows('');
+const rc=B.reduce((s,r)=>s+rec(r),0),ev=B.filter(r=>r.st=='E').length,ns=B.filter(r=>r.n!==null),avg=ns.length?ns.reduce((s,r)=>s+r.n,0)/ns.length:null;
+$('stats').innerHTML=[[new Set(B.map(r=>r.a)).size,'Alunos'],[B.length,'Matrículas'],[brl(rc),'Receita líquida'],[B.length?pc(ev/B.length*100):'–','Evasão'],[avg===null?'–':avg.toFixed(2).replace('.',','),'Nota média']].map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+const g1=[...by(rows('c'),r=>r.c)].map(([k,a])=>({k,l:CURSOS[k][0],v:Math.round(a.reduce((s,r)=>s+rec(r),0)*100)/100})).sort((x,y)=>y.v-x.v);
+bars('k1',g1,brl,'c',(i,n)=>half(i,n,'good','warn'));
+const g2=[...by(rows('city'),r=>r.city)].map(([k,a])=>({k,l:k,v:new Set(a.map(r=>r.a)).size})).sort((x,y)=>y.v-x.v);
+bars('k2',g2,v=>v,'city',(i,n)=>i==0?'good':i==n-1&&n>1?'warn':'');
+const g3=[...by(rows('area'),r=>CURSOS[r.c][1])].map(([k,a])=>({k,l:k,v:a.length})).sort((x,y)=>x.v-y.v);
+bars('k3',g3,v=>v,'area',(i,n)=>i==0&&n>1?'warn':'');
+const g5=[...by(rows('c'),r=>r.c)].map(([k,a])=>({k,l:CURSOS[k][0],v:a.filter(r=>r.st=='E').length/a.length*100})).sort((x,y)=>y.v-x.v);
+bars('k5',g5,pc,'c',(i,n)=>half(i,n,'warn','good'));
+const Bs=B.filter(r=>r.b>=10&&r.n!==null),lowS=Bs.filter(r=>r.n<7).length,Bb=rows('b').filter(r=>r.b>=10&&r.n!==null);
+$('big').innerHTML=Bs.length?`<b>${pc(lowS/Bs.length*100)}</b><span>${lowS} de ${Bs.length} matrículas</span>`:'<span>Sem bolsistas com nota neste filtro.</span>';
+bars('k4',[10,25,50].map(b=>{const a=Bb.filter(r=>r.b==b);return{k:b,l:'Bolsa '+b+'%',v:a.length?a.filter(r=>r.n<7).length/a.length*100:0}}),pc,'b',()=>'warn');
+const top=[...Bs].sort((x,y)=>y.n-x.n||x.a-y.a).slice(0,5);
+$('top').innerHTML=top.length?top.map(r=>`<tr><td>Aluno ${String(r.a).padStart(3,'0')}</td><td>${r.s}º</td><td><span class="pill">${r.b}%</span></td><td><b>${r.n.toFixed(2).replace('.',',')}</b></td></tr>`).join(''):'<tr><td colspan="4">Sem dados.</td></tr>';
+const li=[];
+if(g1.length)li.push(`<b>Receita:</b> ${g1[0].l} lidera com ${brl(g1[0].v)}`+(g1.length>1?`; ${g1[g1.length-1].l} fica por último com ${brl(g1[g1.length-1].v)}.`:'.'));
+if(g5.length)li.push(`<b>Evasão:</b> a maior taxa é a de ${g5[0].l} (${pc(g5[0].v)}).`);
+if(g2.length)li.push(`<b>Cidades:</b> ${g2[0].l} tem mais alunos (${g2[0].v})`+(g2.length>1?` e ${g2[g2.length-1].l} tem menos (${g2[g2.length-1].v}).`:'.'));
+if(Bs.length)li.push(`<b>Bolsistas:</b> ${pc(lowS/Bs.length*100)} dos que têm nota ficaram abaixo de 7.`);
+$('ins').innerHTML=li.length?li.map(x=>`<li>${x}</li>`).join(''):'<li>Nenhum dado para os filtros escolhidos.</li>';
+}
+const opt=(arr,all)=>`<option value="">${all}</option>`+arr.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');
+$('f-area').innerHTML=opt(AREAS.map(a=>[a,a]),'Todas');
+$('f-c').innerHTML=opt(CURSOS.map((c,i)=>[i,c[0]]),'Todos');
+$('f-city').innerHTML=opt(CITIES.map(c=>[c,c]),'Todas');
+const sync=()=>{for(const k in F)$('f-'+k).value=F[k]};
+for(const k in F)$('f-'+k).addEventListener('change',e=>{F[k]=e.target.value;render()});
+$('reset').addEventListener('click',()=>{for(const k in F)F[k]='';sync();render()});
+document.addEventListener('click',e=>{const r=e.target.closest('.click');if(!r)return;const k=r.dataset.k,v=r.dataset.v;F[k]=F[k]===v?'':v;sync();render()});
+render();
+</script>
+</body>
+</html>
